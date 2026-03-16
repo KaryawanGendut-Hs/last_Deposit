@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bigo4D - Ultimate Processor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --success: #10b981;
+            --danger: #ff4757;
+            --glass: rgba(30, 41, 59, 0.7);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: radial-gradient(circle at top left, #1e293b, #0f172a);
+            color: #f8fafc;
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: -1px;
+            margin: 0;
+            background: linear-gradient(135deg, #60a5fa 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            color: #94a3b8;
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .grid-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-size: 12px;
+            font-weight: 800;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            color: #e2e8f0;
+            padding: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--accent-glow);
+            background: rgba(15, 23, 42, 0.9);
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border-radius: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .btn-process {
+            flex: 2;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-process:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-clear {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .btn-clear:hover {
+            background: var(--danger);
+            border-color: transparent;
+        }
+
+        .output-box {
+            background: rgba(2, 6, 23, 0.8);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .output-toolbar {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        #outputFinal {
+            height: 400px;
+            background: transparent;
+            border: none;
+            color: #34d399; /* Emerald Green */
+            font-weight: 500;
+        }
+
+        .btn-copy {
+            background: #10b981;
+            padding: 8px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+        }
+
+        .badge-count {
+            background: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #10b981;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .grid-panel { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>BIGO4D PREMIUM PROCESSOR</h1>
+        <p>Sistem cerdas pemformat ID otomatis (Support: "id kusen1213", "id: nand777", dll)</p>
+    </header>
+
+    <div class="grid-panel">
+        <div class="card">
+            <label>📥 Input Raw Data</label>
+            <textarea id="rawInput" rows="7" placeholder="Tempel ID di sini..."></textarea>
+        </div>
+        <div class="card">
+            <label>⚙️ Structure Template</label>
+            <textarea id="formatStyle" rows="7">Last Main : 
+Last Deposit : 
+Tanggal main sebelum nya : 
+Jenis Rek : 
+——————————————————————————
+——————————————————————————</textarea>
+        </div>
+    </div>
+
+    <div class="btn-row">
+        <button class="btn btn-clear" onclick="clearData()">RESET</button>
+        <button class="btn btn-process" onclick="runProcessor()">⚡ GENERATE DATA LIST</button>
+    </div>
+
+    <div class="output-box">
+        <div class="output-toolbar">
+            <span id="idBadge" class="badge-count">0 ID DETECTED</span>
+            <button class="btn btn-copy" onclick="copyResult()">📋 COPY ALL DATA</button>
+        </div>
+        <textarea id="outputFinal" placeholder="Waiting for processing..."></textarea>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+    function runProcessor() {
+        const input = document.getElementById('rawInput').value;
+        const style = document.getElementById('formatStyle').value;
+        const output = document.getElementById('outputFinal');
+        const badge = document.getElementById('idBadge');
+
+        // Regex Fleksibel: Menangkap ID apa pun setelah kata "id" (opsional tanda baca)
+        const regex = /id\s*:?\s*([a-zA-Z0-9_]+)/gi;
+        let match;
+        let finalOutput = [];
+
+        while ((match = regex.exec(input)) !== null) {
+            let idName = match[1].trim();
+            finalOutput.push(`ID: ${idName}\n${style}`);
+        }
+
+        if (finalOutput.length > 0) {
+            output.value = finalOutput.join('\n');
+            badge.innerText = `${finalOutput.length} ID DETECTED`;
+            showToast("Proses Berhasil!");
+        } else {
+            alert("Tidak ada ID yang terdeteksi!");
+        }
+    }
+
+    function clearData() {
+        if(confirm("Hapus semua input?")) {
+            document.getElementById('rawInput').value = "";
+            document.getElementById('outputFinal').value = "";
+            document.getElementById('idBadge').innerText = "0 ID DETECTED";
+        }
+    }
+
+    function copyResult() {
+        const output = document.getElementById('outputFinal');
+        if (!output.value) return;
+
+        output.select();
+        navigator.clipboard.writeText(output.value).then(() => {
+            showToast("📋 Berhasil Disalin!");
+        });
+    }
+
+    function showToast(text) {
+        const t = document.getElementById('toast');
+        t.innerText = text;
+        t.style.display = 'block';
+        setTimeout(() => { t.style.display = 'none'; }, 2500);
+    }
+</script>
+
+</body>
+</html>
